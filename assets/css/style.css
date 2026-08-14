@@ -1,0 +1,212 @@
+/**
+ * Educational Center Management System
+ * Global Custom CSS
+ */
+
+:root {
+    --primary-color: #0d6efd;
+    --success-color: #198754;
+    --warning-color: #ffc107;
+    --danger-color: #dc3545;
+    --info-color: #0dcaf0;
+    --dark-color: #212529;
+    --light-color: #f8f9fa;
+    --sidebar-width: 260px;
+    --header-height: 60px;
+}
+
+body {
+    background-color: #f4f6f9;
+    font-family: system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+}
+
+/* Layout Wrapper */
+.app-wrapper {
+    display: flex;
+    width: 100vw;
+    height: 100vh;
+}
+
+/* Sidebar Styling */
+.sidebar {
+    width: var(--sidebar-width);
+    background-color: var(--dark-color);
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    height: 100%;
+    transition: all 0.3s;
+    z-index: 1000;
+}
+
+.sidebar .sidebar-brand {
+    height: var(--header-height);
+    display: flex;
+    align-items: center;
+    padding: 0 1.5rem;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    font-weight: 700;
+    font-size: 1.15rem;
+}
+
+.sidebar .sidebar-brand i {
+    color: var(--primary-color);
+    font-size: 1.5rem;
+}
+
+.sidebar-menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    overflow-y: auto;
+    flex-grow: 1;
+}
+
+.sidebar-menu li.menu-header {
+    padding: 1rem 1.5rem 0.5rem;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: #6c757d;
+    font-weight: 700;
+}
+
+.sidebar-menu li a {
+    display: flex;
+    align-items: center;
+    padding: 0.75rem 1.5rem;
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    transition: all 0.2s;
+    border-left: 3px solid transparent;
+}
+
+/* RTL Sidebar Border Adjust */
+html[dir="rtl"] .sidebar-menu li a {
+    border-left: none;
+    border-right: 3px solid transparent;
+}
+
+.sidebar-menu li a:hover,
+.sidebar-menu li.active > a {
+    color: #ffffff;
+    background-color: rgba(255,255,255,0.05);
+}
+
+.sidebar-menu li.active > a {
+    border-left-color: var(--primary-color);
+}
+
+html[dir="rtl"] .sidebar-menu li.active > a {
+    border-right-color: var(--primary-color);
+}
+
+.sidebar-menu li a i {
+    font-size: 1.1rem;
+}
+
+/* Main Panel */
+.main-panel {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    height: 100%;
+    overflow: hidden;
+}
+
+/* Top Header / Navbar */
+.top-header {
+    height: var(--header-height);
+    background-color: #ffffff;
+    border-bottom: 1px solid #dee2e6;
+    display: flex;
+    align-items: center;
+    padding: 0 1.5rem;
+    justify-content: space-between;
+    flex-shrink: 0;
+}
+
+.top-header .header-left,
+.top-header .header-right {
+    display: flex;
+    align-items: center;
+}
+
+/* Content Container */
+.content-container {
+    padding: 1.5rem;
+    overflow-y: auto;
+    flex-grow: 1;
+}
+
+/* Cards & Badges */
+.card {
+    border-radius: 8px;
+    border: 1px solid #dee2e6;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+    margin-bottom: 1.5rem;
+}
+
+.card-header {
+    background-color: #ffffff;
+    border-bottom: 1px solid #dee2e6;
+    padding: 1rem 1.5rem;
+    font-weight: 600;
+}
+
+.stat-card {
+    position: relative;
+    padding: 1.5rem;
+    border-radius: 8px;
+    background: #ffffff;
+    border: 1px solid #dee2e6;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.stat-card .icon-box {
+    width: 48px;
+    height: 48px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+
+/* Responsive Hide Sidebar */
+@media (max-width: 991.98px) {
+    .sidebar {
+        position: absolute;
+        left: calc(var(--sidebar-width) * -1);
+    }
+    html[dir="rtl"] .sidebar {
+        left: auto;
+        right: calc(var(--sidebar-width) * -1);
+    }
+    .sidebar.show {
+        left: 0;
+    }
+    html[dir="rtl"] .sidebar.show {
+        right: 0;
+    }
+}
+
+/* Responsive Table scrollbar */
+.table-responsive {
+    border-radius: 8px;
+    border: 1px solid #dee2e6;
+}
+
+.table th {
+    background-color: #f8f9fa;
+    color: #495057;
+    font-weight: 600;
+}
+
+/* Margin Adjusters */
+.me-1_5 { margin-right: 0.75rem; }
+.ms-1_5 { margin-left: 0.75rem; }

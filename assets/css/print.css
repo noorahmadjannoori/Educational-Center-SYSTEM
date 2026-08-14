@@ -1,0 +1,103 @@
+/**
+ * Educational Center Management System
+ * Print-Specific Style Override
+ */
+
+@media print {
+    /* Hide layout structures */
+    .sidebar,
+    .top-header,
+    .btn,
+    .btn-close,
+    .alert,
+    .no-print,
+    .card-header .btn,
+    form.filter-form,
+    .pagination {
+        display: none !important;
+    }
+
+    /* Reset background and padding */
+    body {
+        background-color: #ffffff !important;
+        color: #000000 !important;
+        font-size: 12pt;
+        padding: 0;
+        margin: 0;
+    }
+
+    .app-wrapper {
+        display: block !important;
+        height: auto !important;
+        width: auto !important;
+    }
+
+    .main-panel {
+        display: block !important;
+        height: auto !important;
+        width: auto !important;
+        overflow: visible !important;
+    }
+
+    .content-container {
+        padding: 0 !important;
+        margin: 0 !important;
+        overflow: visible !important;
+    }
+
+    .card {
+        border: none !important;
+        box-shadow: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .card-body {
+        padding: 0 !important;
+    }
+
+    /* Format tables for print */
+    table {
+        width: 100% !important;
+        border-collapse: collapse !important;
+    }
+
+    table th, table td {
+        border: 1px solid #000000 !important;
+        padding: 6px !important;
+        font-size: 10pt !important;
+    }
+
+    /* Print Header Styles */
+    .print-header {
+        display: block !important;
+        text-align: center;
+        margin-bottom: 20px;
+        border-bottom: 2px solid #000000;
+        padding-bottom: 10px;
+    }
+
+    .print-header h2 {
+        margin: 0;
+        font-size: 18pt;
+        font-weight: 700;
+    }
+
+    .print-header p {
+        margin: 5px 0 0;
+        font-size: 10pt;
+        color: #333333;
+    }
+
+    /* Page breaks */
+    .page-break {
+        page-break-before: always;
+    }
+}
+
+/* Hide print header on screen */
+@media screen {
+    .print-header {
+        display: none !important;
+    }
+}

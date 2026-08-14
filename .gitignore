@@ -1,0 +1,7 @@
+node_modules/
+package-lock.json
+package.json
+database/backups/*
+!database/backups/.gitkeep
+uploads/*
+!uploads/.gitkeep
