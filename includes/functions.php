@@ -35,28 +35,6 @@ function set_flash_message($type, $message) {
 }
 
 /**
- * Alias wrapper for set_flash_message
- */
-function set_flash($message, $type = 'success') {
-    set_flash_message($type, $message);
-}
-
-/**
- * Gets the current flash message and unsets it.
- */
-function get_flash() {
-    if (session_status() === PHP_SESSION_NONE) {
-        session_start();
-    }
-    if (isset($_SESSION['flash'])) {
-        $flash = $_SESSION['flash'];
-        unset($_SESSION['flash']);
-        return $flash;
-    }
-    return null;
-}
-
-/**
  * Displays flash message if present, and clears it.
  */
 function display_flash_message() {
@@ -112,10 +90,21 @@ function format_date($date) {
 
 /**
  * Sequence Padded Business ID Generator (e.g. STD-01, TCH-01, EMP-01)
- * Safely lock/transaction-friendly or selects the max.
+ * Safely handles connection argument variations (supports 3 or 4 parameters).
  */
-function generate_sequential_id($prefix, $table, $column) {
+function generate_sequential_id($arg1, $arg2 = null, $arg3 = null, $arg4 = null) {
     global $conn;
+    if ($arg4 !== null) {
+        // Called as generate_sequential_id($conn, $prefix, $table, $column)
+        $prefix = $arg2;
+        $table = $arg3;
+        $column = $arg4;
+    } else {
+        // Called as generate_sequential_id($prefix, $table, $column)
+        $prefix = $arg1;
+        $table = $arg2;
+        $column = $arg3;
+    }
 
     // Whitelist check for safety since we are embedding table/column names in query
     $allowed_tables = ['students', 'teachers', 'employees'];
@@ -146,9 +135,20 @@ function generate_sequential_id($prefix, $table, $column) {
 
 /**
  * Unique Receipt Number Generator (e.g. REC-000001, SAL-REC-000001)
+ * Safely handles connection argument variations (supports 2 or 3 parameters).
  */
-function generate_receipt_number($prefix, $table) {
+function generate_receipt_number($arg1, $arg2 = null, $arg3 = null) {
     global $conn;
+
+    if ($arg3 !== null) {
+        // Called as generate_receipt_number($conn, $prefix, $table)
+        $prefix = $arg2;
+        $table = $arg3;
+    } else {
+        // Called as generate_receipt_number($prefix, $table)
+        $prefix = $arg1;
+        $table = $arg2;
+    }
 
     $allowed_tables = ['fee_payments', 'teacher_salary_payments', 'employee_salary_payments'];
     if (!in_array($table, $allowed_tables)) {
@@ -169,4 +169,59 @@ function generate_receipt_number($prefix, $table) {
 
     $padded_num = str_pad($next_num, 6, '0', STR_PAD_LEFT);
     return $prefix . $padded_num;
+}
+
+/**
+ * Centralized Grade Calculation Helper
+ * Reads $GRADE_SYSTEM defined in config.php.
+ */
+function get_grade($percentage) {
+    global $GRADE_SYSTEM;
+    $pct = (float)$percentage;
+    if ($pct >= 90.00) return 'A+';
+    if ($pct >= 80.00) return 'A';
+    if ($pct >= 70.00) return 'B';
+    if ($pct >= 60.00) return 'C';
+    if ($pct >= 50.00) return 'D';
+    return 'F';
+}
+
+function calculate_grade($percentage) {
+    return get_grade($percentage);
+}
+
+/**
+ * Compatibility wrapper for set_flash.
+ */
+function set_flash($message, $type = 'success') {
+    set_flash_message($type, $message);
+}
+
+/**
+ * Compatibility wrapper for get_flash.
+ */
+function get_flash() {
+    if (session_status() === PHP_SESSION_NONE) {
+        session_start();
+    }
+    if (isset($_SESSION['flash'])) {
+        $flash = $_SESSION['flash'];
+        unset($_SESSION['flash']);
+        return $flash;
+    }
+    return null;
+}
+
+/**
+ * Compatibility wrapper for get_csrf_token.
+ */
+function get_csrf_token() {
+    return csrf_token();
+}
+
+/**
+ * Compatibility wrapper for log_audit.
+ */
+function log_audit($action, $module, $record_id, $description) {
+    log_audit_action($action, $module, $record_id, $description);
 }

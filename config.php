@@ -68,11 +68,11 @@ date_default_timezone_set(TIMEZONE);
 // Ranges: A+ (90-100), A (80-89.99), B (70-79.99), C (60-69.99), D (50-59.99), F (0-49.99)
 $GRADE_SYSTEM = [
     'A+' => ['min' => 90.00, 'max' => 100.00, 'status' => 'Passed'],
-    'A'  => ['min' => 80.00, 'max' => 89.99,  'status' => 'Passed'],
-    'B'  => ['min' => 70.00, 'max' => 79.99,  'status' => 'Passed'],
-    'C'  => ['min' => 60.00, 'max' => 69.99,  'status' => 'Passed'],
-    'D'  => ['min' => 50.00, 'max' => 59.99,  'status' => 'Passed'],
-    'F'  => ['min' => 0.00,  'max' => 49.99,  'status' => 'Failed']
+    'A'  => ['min' => 80.00, 'max' => 90.00,  'status' => 'Passed'],
+    'B'  => ['min' => 70.00, 'max' => 80.00,  'status' => 'Passed'],
+    'C'  => ['min' => 60.00, 'max' => 70.00,  'status' => 'Passed'],
+    'D'  => ['min' => 50.00, 'max' => 60.00,  'status' => 'Passed'],
+    'F'  => ['min' => 0.00,  'max' => 50.00,  'status' => 'Failed']
 ];
 
 // Attendance Calculation Rules

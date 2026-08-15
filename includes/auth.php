@@ -118,13 +118,6 @@ function csrf_token() {
 }
 
 /**
- * Alias for csrf_token
- */
-function get_csrf_token() {
-    return csrf_token();
-}
-
-/**
  * CSRF Protection: Validates the token provided in POST requests.
  */
 function verify_csrf_token($token) {
